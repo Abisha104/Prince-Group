@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Contact Us | Prince Group</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', 'Inter', "Segoe UI", sans-serif;
+}
+
+:root{
+  --navy:#0f172a;
+  --navy-2:#1e293b;
+  --gold:#d4af37;
+  --gold-dark:#b98a16;
+  --white:#ffffff;
+  --muted:#94a3b8;
+  --border:rgba(255,255,255,0.08);
+}
+
+/* BODY */
+body{
+  background:linear-gradient(180deg,#020617,#0f172a);
+  color:white;
+  min-height:100vh;
+  position:relative;
+}
+
+/* Language Switcher - FIXED STICKY TOP */
+.lang-switcher-fixed{
+  position:fixed;
+  top:16px;
+  right:16px;
+  z-index:9999;
+  display:flex;
+  gap:10px;
+  background:rgba(0,0,0,0.75);
+  padding:8px 16px;
+  border-radius:50px;
+  backdrop-filter:blur(14px);
+  border:1px solid rgba(34,197,94,0.4);
+  box-shadow:0 6px 18px rgba(0,0,0,0.3);
+}
+
+.lang-btn-custom{
+  background:none;
+  border:none;
+  color:#22c55e;
+  font-weight:600;
+  cursor:pointer;
+  padding:5px 12px;
+  border-radius:30px;
+  transition:all 0.2s;
+  font-family:'Poppins',sans-serif;
+  font-size:14px;
+}
+
+.lang-btn-custom:hover{
+  background:rgba(34,197,94,0.25);
+  transform:scale(1.02);
+}
+
+.lang-sep{
+  color:#ffffffaa;
+}
+
+/* CONTAINER */
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:20px;
+}
+
+/* HEADER */
+.header{
+  margin-bottom:30px;
+}
+
+.header h1{
+  font-size:2rem;
+  margin-bottom:8px;
+  text-align: center;
+}
+
+.header p{
+  color:var(--muted);
+  font-size:14px;
+  text-align: center;
+}
+
+/* GRID */
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+/* CARD */
+.card{
+  background:var(--navy-2);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+/* INFO */
+.info-item{
+  margin-bottom:20px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.info-item:last-child{
+  border-bottom: none;
+}
+
+.info-item h4{
+  margin-bottom:8px;
+  font-size:15px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.info-item p{
+  color:var(--muted);
+  font-size:14px;
+  line-height: 1.6;
+}
+
+/* FORM */
+.form-title{
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.form-title h3{
+  font-size: 1.2rem;
+  color: var(--gold);
+}
+
+.input-group{
+  margin-bottom:16px;
+}
+
+label{
+  display:block;
+  font-size:13px;
+  margin-bottom:6px;
+  font-weight: 500;
+  color: var(--white);
+}
+
+input, textarea{
+  width:100%;
+  padding:12px 14px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:#020617;
+  color:white;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus{
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212,175,55,0.2);
+}
+
+textarea{
+  resize:vertical;
+  min-height:100px;
+}
+
+/* BUTTON */
+button{
+  width:100%;
+  padding:13px;
+  border:none;
+  border-radius:25px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+  color:black;
+  font-weight:700;
+  font-size: 14px;
+  cursor:pointer;
+  transition: all 0.3s ease;
+  margin-top: 8px;
+}
+
+button:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(212,175,55,0.3);
+}
+
+/* BACK BUTTON */
+.back-btn{
+  text-align: center;
+  margin-top: 30px;
+}
+
+.btn-back{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--white);
+  padding: 10px 24px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: auto;
+  margin: 0 auto;
+}
+
+.btn-back:hover{
+  background: rgba(255,255,255,0.1);
+  transform: translateY(-2px);
+  box-shadow: none;
+}
+
+/* SUCCESS MESSAGE */
+.success-message{
+  background: rgba(34,197,94,0.15);
+  border: 1px solid #22c55e;
+  color: #22c55e;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  text-align: center;
+  font-size: 13px;
+  display: none;
+}
+
+.success-message.show{
+  display: block;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  body {
+    padding-top: 0;
+  }
+  
+  .lang-switcher-fixed {
+    top: 10px;
+    right: 10px;
+    padding: 6px 12px;
+    gap: 6px;
+  }
+  
+  .lang-btn-custom {
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+  
+  .container {
+    padding: 60px 16px 30px 16px;
+  }
+  
+  .contact-grid{
+    grid-template-columns:1fr;
+    gap: 16px;
+  }
+  
+  .header h1{
+    font-size: 1.6rem;
+  }
+  
+  .header p{
+    font-size: 13px;
+  }
+  
+  .card{
+    padding: 16px;
+  }
+  
+  .info-item h4{
+    font-size: 14px;
+  }
+  
+  .info-item p{
+    font-size: 13px;
+  }
+  
+  input, textarea{
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  
+  button{
+    padding: 12px;
+    font-size: 13px;
+  }
+  
+  .btn-back{
+    padding: 8px 20px;
+    font-size: 12px;
+  }
+}
+
+@media(max-width:480px){
+  .lang-switcher-fixed {
+    top: 8px;
+    right: 8px;
+    padding: 5px 10px;
+    gap: 4px;
+  }
+  
+  .lang-btn-custom {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+  
+  .lang-sep {
+    font-size: 10px;
+  }
+  
+  .container {
+    padding: 55px 12px 25px 12px;
+  }
+  
+  .header h1{
+    font-size: 1.4rem;
+  }
+  
+  .header p{
+    font-size: 12px;
+  }
+  
+  .card{
+    padding: 14px;
+  }
+  
+  .info-item{
+    margin-bottom: 14px;
+    padding: 6px 0;
+  }
+  
+  .info-item h4{
+    font-size: 13px;
+  }
+  
+  .info-item p{
+    font-size: 12px;
+  }
+  
+  .form-title h3{
+    font-size: 1rem;
+  }
+  
+  .input-group{
+    margin-bottom: 12px;
+  }
+  
+  label{
+    font-size: 12px;
+  }
+  
+  input, textarea{
+    padding: 10px;
+    font-size: 13px;
+  }
+  
+  button{
+    padding: 11px;
+    font-size: 13px;
+  }
+}
+
+@media(max-width:360px){
+  .container {
+    padding: 50px 10px 20px 10px;
+  }
+  
+  .header h1{
+    font-size: 1.3rem;
+  }
+  
+  .card{
+    padding: 12px;
+  }
+  
+  .info-item h4{
+    font-size: 12px;
+  }
+  
+  .info-item p{
+    font-size: 11px;
+  }
+  
+  input, textarea{
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Language Switcher - FIXED STICKY TOP -->
+<div class="lang-switcher-fixed">
+  <button class="lang-btn-custom" onclick="switchLanguage('ta')" id="btnTa">தமிழ்</button>
+  <span class="lang-sep">|</span>
+  <button class="lang-btn-custom" onclick="switchLanguage('en')" id="btnEn">English</button>
+</div>
+
+<div class="container">
+
+  <div class="header">
+    <h1 id="pageTitle">Contact Our Team</h1>
+    <p id="pageSub">We are here to help you. Reach out for support or enquiries.</p>
+  </div>
+
+  <div class="contact-grid">
+
+    <!-- LEFT INFO -->
+    <div class="card">
+      <div class="info-item">
+        <h4 id="phoneLabel">📞 Phone</h4>
+        <p>+91 98765 43210</p>
+      </div>
+
+      <div class="info-item">
+        <h4 id="emailLabel">✉️ Email</h4>
+        <p>support@princegroup.in</p>
+      </div>
+
+      <div class="info-item">
+        <h4 id="addressLabel">📍 Address</h4>
+        <p id="addressText">Prince Group, Tamil Nadu, India</p>
+      </div>
+
+      <div class="info-item">
+        <h4 id="hoursLabel">🕒 Working Hours</h4>
+        <p id="hoursText">Mon - Sat : 9AM - 6PM</p>
+      </div>
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="card">
+      <div class="form-title">
+        <h3 id="formTitle">Send us a Message</h3>
+      </div>
+      
+      <div class="success-message" id="successMessage">
+        ✓ <span id="successText">Message sent successfully!</span>
+      </div>
+      
+      <form id="contactForm">
+        <div class="input-group">
+          <label id="nameLabel">Name</label>
+          <input type="text" id="nameInput" required>
+        </div>
+
+        <div class="input-group">
+          <label id="mobileLabel">Mobile</label>
+          <input type="tel" id="mobileInput" required>
+        </div>
+
+        <div class="input-group">
+          <label id="emailFormLabel">Email</label>
+          <input type="email" id="emailInput">
+        </div>
+
+        <div class="input-group">
+          <label id="messageLabel">Message</label>
+          <textarea id="messageInput" placeholder="Enter your message"></textarea>
+        </div>
+
+        <button type="submit" id="submitBtn">Send Message →</button>
+      </form>
+    </div>
+
+  </div>
+  
+  <div class="back-btn">
+    <button class="btn-back" onclick="goBack()" id="backBtn">← Back to Home</button>
+  </div>
+
+</div>
+
+<script>
+// ============================================
+// LANGUAGE TRANSLATIONS FOR CONTACT PAGE
+// ============================================
+let currentLang = 'en';
+
+const translations = {
+  'en': {
+    pageTitle: 'Contact Our Team',
+    pageSub: 'We are here to help you. Reach out for support or enquiries.',
+    phoneLabel: '📞 Phone',
+    emailLabel: '✉️ Email',
+    addressLabel: '📍 Address',
+    addressText: 'Prince Group, Tamil Nadu, India',
+    hoursLabel: '🕒 Working Hours',
+    hoursText: 'Mon - Sat : 9AM - 6PM',
+    formTitle: 'Send us a Message',
+    nameLabel: 'Name',
+    mobileLabel: 'Mobile',
+    emailFormLabel: 'Email',
+    messageLabel: 'Message',
+    submitBtn: 'Send Message →',
+    backBtn: '← Back to Home',
+    successText: 'Message sent successfully!',
+    alertFillFields: 'Please fill in all required fields',
+    alertValidMobile: 'Please enter a valid 10-digit mobile number'
+  },
+  'ta': {
+    pageTitle: 'எங்கள் குழுவை தொடர்பு கொள்ளுங்கள்',
+    pageSub: 'உங்களுக்கு உதவ நாங்கள் இருக்கிறோம். ஆதரவு அல்லது விசாரணைகளுக்கு தொடர்பு கொள்ளுங்கள்.',
+    phoneLabel: '📞 தொலைபேசி',
+    emailLabel: '✉️ மின்னஞ்சல்',
+    addressLabel: '📍 முகவரி',
+    addressText: 'பிரின்ஸ் குரூப், தமிழ்நாடு, இந்தியா',
+    hoursLabel: '🕒 வேலை நேரம்',
+    hoursText: 'திங்கள் - சனி : காலை 9 மணி - மாலை 6 மணி',
+    formTitle: 'எங்களுக்கு செய்தி அனுப்புங்கள்',
+    nameLabel: 'பெயர்',
+    mobileLabel: 'மொபைல் எண்',
+    emailFormLabel: 'மின்னஞ்சல்',
+    messageLabel: 'செய்தி',
+    submitBtn: 'செய்தியை அனுப்பு →',
+    backBtn: '← முகப்புக்கு செல்லுங்கள்',
+    successText: 'செய்தி வெற்றிகரமாக அனுப்பப்பட்டது!',
+    alertFillFields: 'தயவுசெய்து அனைத்து கட்டாய புலங்களையும் நிரப்பவும்',
+    alertValidMobile: 'தயவுசெய்து சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடவும்'
+  }
+};
+
+// Apply language
+function applyLanguage(lang) {
+  currentLang = lang;
+  localStorage.setItem('selectedLanguage', lang);
+  
+  const t = translations[lang];
+  
+  document.getElementById('pageTitle').innerText = t.pageTitle;
+  document.getElementById('pageSub').innerText = t.pageSub;
+  document.getElementById('phoneLabel').innerHTML = t.phoneLabel;
+  document.getElementById('emailLabel').innerHTML = t.emailLabel;
+  document.getElementById('addressLabel').innerHTML = t.addressLabel;
+  document.getElementById('addressText').innerText = t.addressText;
+  document.getElementById('hoursLabel').innerHTML = t.hoursLabel;
+  document.getElementById('hoursText').innerText = t.hoursText;
+  document.getElementById('formTitle').innerText = t.formTitle;
+  document.getElementById('nameLabel').innerText = t.nameLabel;
+  document.getElementById('mobileLabel').innerText = t.mobileLabel;
+  document.getElementById('emailFormLabel').innerText = t.emailFormLabel;
+  document.getElementById('messageLabel').innerText = t.messageLabel;
+  document.getElementById('submitBtn').innerText = t.submitBtn;
+  document.getElementById('backBtn').innerText = t.backBtn;
+  document.getElementById('successText').innerText = t.successText;
+  
+  // Update placeholders
+  document.getElementById('messageInput').placeholder = t.messageLabel;
+  
+  // Update button styles
+  const btnTa = document.getElementById('btnTa');
+  const btnEn = document.getElementById('btnEn');
+  if (btnTa) btnTa.style.opacity = lang === 'ta' ? '1' : '0.6';
+  if (btnEn) btnEn.style.opacity = lang === 'en' ? '1' : '0.6';
+}
+
+// Switch language
+function switchLanguage(lang) {
+  applyLanguage(lang);
+}
+
+// Go back to home page
+function goBack() {
+  window.location.href = 'website.html';
+}
+
+// Form submission
+document.getElementById("contactForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  
+  const t = translations[currentLang];
+  const name = document.getElementById("nameInput").value.trim();
+  const mobile = document.getElementById("mobileInput").value.trim();
+  const message = document.getElementById("messageInput").value.trim();
+  
+  // Validation
+  if(!name || !mobile || !message){
+    alert(t.alertFillFields);
+    return;
+  }
+  
+  if(!/^\d{10}$/.test(mobile)){
+    alert(t.alertValidMobile);
+    return;
+  }
+  
+  // Show success message
+  const successDiv = document.getElementById("successMessage");
+  successDiv.classList.add("show");
+  
+  // Reset form
+  this.reset();
+  
+  // Hide success message after 3 seconds
+  setTimeout(function(){
+    successDiv.classList.remove("show");
+  }, 3000);
+});
+
+// Load saved language on page load
+document.addEventListener('DOMContentLoaded', function() {
+  const savedLang = localStorage.getItem('selectedLanguage');
+  if (savedLang === 'ta') {
+    applyLanguage('ta');
+  } else {
+    applyLanguage('en');
+  }
+});
+</script>
+
+</body>
+</html>
